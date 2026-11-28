@@ -100,7 +100,7 @@ export default function HomePage() {
           <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
             Interior rooms and exterior spaces, on one plan. Kitchen is marked.
           </p>
-          <div className="-mx-5 mt-14 sm:mx-0 sm:max-w-xl">
+          <div className="-mx-5 mt-14 sm:mx-0 sm:max-w-lg">
             <Blueprint />
           </div>
         </section>
