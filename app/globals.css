@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-archivo), "Arial Black", Impact, sans-serif;
+  --color-signal: #e8a317;
+}
+
+html {
+  background: #000;
+  color-scheme: dark;
+}
+
+body {
+  background: #000;
+  color: #fff;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #fff;
+  color: #000;
+}
+
+/*
+ * Archivo Black "BLACKPRINT" measures 7.26em wide.
+ * A slight negative tracking brings the letters tight, like the cover.
+ * Divisor keeps the word inside the container without clipping.
+ */
+.wordmark {
+  font-family: var(--font-display);
+  font-size: calc(100cqw / 7.12);
+  font-weight: 400;
+  letter-spacing: -0.02em;
+  line-height: 0.8;
+  white-space: nowrap;
+}
