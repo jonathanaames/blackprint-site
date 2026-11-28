@@ -36,30 +36,3 @@ body {
   white-space: nowrap;
 }
 
-.plan-amber {
-  fill-opacity: 0.32;
-}
-
-@supports (animation-timeline: view()) {
-  .plan-amber {
-    animation: plan-glow linear both;
-    animation-timeline: view();
-    animation-range: entry 0% cover 35%;
-  }
-}
-
-@keyframes plan-glow {
-  from {
-    fill-opacity: 0;
-  }
-  to {
-    fill-opacity: 0.32;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .plan-amber {
-    animation: none;
-    fill-opacity: 0.32;
-  }
-}

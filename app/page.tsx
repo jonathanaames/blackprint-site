@@ -1,5 +1,5 @@
+import Image from "next/image";
 import Link from "next/link";
-import { Blueprint } from "@/components/blueprint";
 import { EarlyAccessLink } from "@/components/early-access";
 import { Label, headlineClass } from "@/components/label";
 import { Portrait } from "@/components/portrait";
@@ -100,8 +100,23 @@ export default function HomePage() {
           <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
             Interior rooms and exterior spaces, on one plan. Kitchen is marked.
           </p>
-          <div className="-mx-5 mt-14 sm:mx-0 sm:max-w-lg">
-            <Blueprint />
+          <div className="-mx-5 mt-14 sm:mx-0 sm:max-w-6xl">
+            <Image
+              src="/plan-rooms-phone.png"
+              alt="4631 Paradise room list in the homeowner view, with Kitchen selected."
+              width={780}
+              height={1688}
+              className="h-auto w-full md:hidden"
+              sizes="100vw"
+            />
+            <Image
+              src="/plan-homeowner.png"
+              alt="4631 Paradise in the homeowner view, with Kitchen selected."
+              width={2880}
+              height={1800}
+              className="hidden h-auto w-full md:block"
+              sizes="(min-width: 1152px) 1152px, 100vw"
+            />
           </div>
         </section>
 
