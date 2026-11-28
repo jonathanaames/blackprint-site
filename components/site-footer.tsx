@@ -9,7 +9,7 @@ export function SiteFooter() {
     <footer className="border-t border-white/15 px-5 py-14 sm:px-8">
       <div className="flex flex-col gap-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="font-display text-2xl leading-none tracking-[-0.03em]">
+          <p className="inline-block font-sans text-[0.7rem] font-light leading-none tracking-[1em] text-[#c6c6c6] mr-[-1em]">
             BLACKPRINT
           </p>
           <p className="mt-4 text-sm font-light text-neutral-400">
@@ -17,6 +17,12 @@ export function SiteFooter() {
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-3 text-sm sm:items-end">
+          <Link href="/builders" className={linkClass}>
+            For builders
+          </Link>
+          <Link href="/architects" className={linkClass}>
+            For architects
+          </Link>
           <Link href="/vendors" className={linkClass}>
             For vendors
           </Link>

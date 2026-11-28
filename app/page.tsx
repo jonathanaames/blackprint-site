@@ -119,6 +119,34 @@ export default function HomePage() {
           </p>
         </section>
 
+        <section id="builders" className="px-5 py-8 sm:px-8 md:py-16">
+          <Label>Builders</Label>
+          <h2 className={`mt-6 ${headlineClass}`}>In install order.</h2>
+          <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
+            Work from one list of items in install order. Room-ready releases.
+            Orders and deliveries are tracked per item.
+          </p>
+          <p className="mt-10">
+            <Link href="/builders" className={textLink}>
+              For builders
+            </Link>
+          </p>
+        </section>
+
+        <section id="architects" className="px-5 py-8 sm:px-8 md:py-16">
+          <Label>Architects</Label>
+          <h2 className={`mt-6 ${headlineClass}`}>On each item.</h2>
+          <p className="mt-8 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
+            Specs live on items in each room and space. Keynotes. Changes are
+            tracked to the item.
+          </p>
+          <p className="mt-10">
+            <Link href="/architects" className={textLink}>
+              For architects
+            </Link>
+          </p>
+        </section>
+
         <section id="agents" className="px-5 pt-24 sm:px-8 md:pt-40">
           <Label>Agents</Label>
           <h2 className={`mt-6 ${headlineClass}`}>

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { EarlyAccessLink } from "@/components/early-access";
 
 type SiteHeaderProps = {
-  current?: "vendors" | "agents";
+  current?: "builders" | "architects" | "vendors" | "agents";
 };
 
 const linkClass =
@@ -13,11 +13,25 @@ export function SiteHeader({ current }: SiteHeaderProps) {
     <header className="flex flex-col gap-6 px-5 py-6 sm:flex-row sm:items-end sm:justify-between sm:px-8 sm:py-8">
       <Link
         href="/"
-        className="font-display text-[1.7rem] leading-none tracking-[-0.03em] text-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-4xl"
+        className="inline-block font-sans text-[0.7rem] font-light leading-none tracking-[1em] text-[#c6c6c6] mr-[-1em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
       >
         BLACKPRINT
       </Link>
       <nav aria-label="Primary" className="flex flex-wrap gap-x-6 gap-y-3 text-sm">
+        <Link
+          href="/builders"
+          aria-current={current === "builders" ? "page" : undefined}
+          className={`${linkClass} ${current === "builders" ? "decoration-current" : ""}`}
+        >
+          Builders
+        </Link>
+        <Link
+          href="/architects"
+          aria-current={current === "architects" ? "page" : undefined}
+          className={`${linkClass} ${current === "architects" ? "decoration-current" : ""}`}
+        >
+          Architects
+        </Link>
         <Link
           href="/vendors"
           aria-current={current === "vendors" ? "page" : undefined}
