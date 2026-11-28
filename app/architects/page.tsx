@@ -14,7 +14,7 @@ export default function ArchitectsPage() {
   return (
     <>
       <SiteHeader current="architects" />
-      <main id="content" className="px-5 py-20 sm:px-8 md:py-32 md:pb-48">
+      <main id="content" className="page-in px-5 py-20 sm:px-8 md:py-32 md:pb-48">
         <Label>Architects</Label>
         <h1 className={`mt-6 ${headlineClass}`}>For architects.</h1>
         <div className="mt-8 max-w-xl space-y-6 text-base font-light leading-relaxed text-neutral-300 sm:text-lg">

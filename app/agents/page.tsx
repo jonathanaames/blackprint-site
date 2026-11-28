@@ -14,7 +14,7 @@ export default function AgentsPage() {
   return (
     <>
       <SiteHeader current="agents" />
-      <main id="content">
+      <main id="content" className="page-in">
         <div className="px-5 py-20 sm:px-8 md:py-32">
           <Label>Agents</Label>
           <h1 className={`mt-6 ${headlineClass}`}>
