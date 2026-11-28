@@ -9,4 +9,4 @@ npm run build
 
 Deploy on Vercel with the default Next.js settings. No environment variables.
 
-Early access is a placeholder mailto. TODO: replace hello@blackprint.example.
+Early access is a mailto to jcolley@humanspectrum.net. There is no form.
