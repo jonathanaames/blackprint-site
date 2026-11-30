@@ -153,11 +153,27 @@ function Cover() {
 
 function Overview() {
   const reduce = useReducedMotion();
-  const names = [
-    { label: "Builders", highlight: false },
-    { label: "Architects", highlight: false },
-    { label: "Homeowners", highlight: false },
-    { label: "Vendors", highlight: true },
+  const rolesHelp = [
+    {
+      label: "Builders",
+      highlight: false,
+      line: "Field-ready specs, install order, and rough-in clearances before crews mobilize.",
+    },
+    {
+      label: "Architects",
+      highlight: false,
+      line: "Live specs tied to real lead times, fewer RFIs, and zero silent substitutions.",
+    },
+    {
+      label: "Homeowners",
+      highlight: false,
+      line: "Real-time visibility into approvals, purchases, and delivery dates on every item.",
+    },
+    {
+      label: "Vendors",
+      highlight: true,
+      line: "Clean, verified orders with exact job context and fewer returns or backorder surprises.",
+    },
   ];
   const figures = [
     { value: "400 to 500", line: "tracked items" },
@@ -167,47 +183,51 @@ function Overview() {
   ];
 
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
-      <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white sm:text-5xl">
+    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
+      <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white md:text-4xl">
         The job, as a list of items.
       </h1>
-      <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
+      <p className="mt-3 max-w-2xl text-sm font-light leading-snug text-neutral-300 md:text-base">
         One item list across Builders, Architects, Homeowners, and Vendors.
       </p>
-      <ul className="mt-8 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
-        {names.map((item, index) => (
-          <li key={item.label}>
-            <motion.span
-              aria-hidden="true"
-              className={`block h-px origin-left ${item.highlight ? "bg-signal" : "bg-white/20"}`}
-              initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
-              animate={{ scaleX: 1 }}
-              transition={{
-                duration: reduce ? 0 : 0.85,
-                delay: reduce ? 0 : index * 0.08,
-                ease,
-              }}
-            />
-            <p
-              className={`pt-3 text-sm font-light ${item.highlight ? "text-signal" : "text-white"}`}
-            >
-              {item.label}
-            </p>
-          </li>
-        ))}
-      </ul>
-      <div className="mt-8 max-w-3xl">
+      <div className="mt-6 max-w-6xl">
         <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-500">
           Item Intelligence
         </p>
-        <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-neutral-300 sm:text-base">
-          Connecting all four roles around every item catches spec conflicts,
-          lead-time slips, and duplicate or late orders before rough-in.
+        <ul className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
+          {rolesHelp.map((item, index) => (
+            <li key={item.label}>
+              <motion.span
+                aria-hidden="true"
+                className={`block h-px origin-left ${item.highlight ? "bg-signal" : "bg-white/20"}`}
+                initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{
+                  duration: reduce ? 0 : 0.85,
+                  delay: reduce ? 0 : index * 0.08,
+                  ease,
+                }}
+              />
+              <p
+                className={`pt-3 text-sm font-light ${item.highlight ? "text-signal" : "text-white"}`}
+              >
+                {item.label}
+              </p>
+              <p className="mt-2 text-xs font-light leading-snug text-neutral-400">
+                {item.line}
+              </p>
+            </li>
+          ))}
+        </ul>
+        <p className="mt-5 max-w-3xl text-sm font-light leading-snug text-neutral-300">
+          Every verified item feeds the next trade, next room, and next job.
+          Schedules tighten, rework drops, and the entire network gets smarter
+          with every build.
         </p>
         <p className="mt-5 text-[0.68rem] font-medium uppercase tracking-[0.28em] text-neutral-500">
           Illustrative $3M build example
         </p>
-        <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+        <ul className="mt-3 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-4">
           {figures.map((figure, index) => (
             <li key={figure.value}>
               <motion.span
@@ -221,7 +241,7 @@ function Overview() {
                   ease,
                 }}
               />
-              <p className="pt-3 text-sm font-light text-white">{figure.value}</p>
+              <p className="pt-2 text-sm font-light text-white">{figure.value}</p>
               <p className="mt-1 text-xs font-light text-neutral-500">{figure.line}</p>
             </li>
           ))}
