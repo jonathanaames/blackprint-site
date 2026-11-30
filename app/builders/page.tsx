@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function BuildersPage() {
-  return <SiteShell initial="builder" />;
+  return <SiteShell initial="product" initialRole="builder" />;
 }

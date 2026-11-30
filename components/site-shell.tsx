@@ -9,18 +9,13 @@ import { Portrait } from "@/components/portrait";
 import { Wordmark } from "@/components/wordmark";
 import { EARLY_ACCESS_HREF } from "@/lib/site";
 
-export type SiteTab =
-  | "cover"
-  | "builder"
-  | "architect"
-  | "homeowner"
-  | "network";
+export type SiteTab = "cover" | "overview" | "product" | "network";
+export type RoleId = "builder" | "architect" | "homeowner";
 
 const tabs: { id: SiteTab; label: string }[] = [
   { id: "cover", label: "Blackprint" },
-  { id: "builder", label: "Builder" },
-  { id: "architect", label: "Architect" },
-  { id: "homeowner", label: "Homeowner" },
+  { id: "overview", label: "Overview" },
+  { id: "product", label: "Product" },
   { id: "network", label: "Network" },
 ];
 
@@ -50,7 +45,15 @@ const roles = {
   },
 } as const;
 
-export function SiteShell({ initial = "cover" }: { initial?: SiteTab }) {
+const roleIds = Object.keys(roles) as RoleId[];
+
+export function SiteShell({
+  initial = "cover",
+  initialRole = "builder",
+}: {
+  initial?: SiteTab;
+  initialRole?: RoleId;
+}) {
   const reduce = useReducedMotion();
   const [tab, setTab] = useState<SiteTab>(initial);
 
@@ -112,9 +115,8 @@ export function SiteShell({ initial = "cover" }: { initial?: SiteTab }) {
           transition={{ duration: reduce ? 0 : 0.55, ease }}
         >
           {tab === "cover" ? <Cover /> : null}
-          {tab === "builder" ? <RoleView role={roles.builder} /> : null}
-          {tab === "architect" ? <RoleView role={roles.architect} /> : null}
-          {tab === "homeowner" ? <RoleView role={roles.homeowner} /> : null}
+          {tab === "overview" ? <Overview /> : null}
+          {tab === "product" ? <Product initialRole={initialRole} /> : null}
           {tab === "network" ? <Network /> : null}
         </motion.div>
       </main>
@@ -158,30 +160,91 @@ function Cover() {
   );
 }
 
-function RoleView({
-  role,
-}: {
-  role: (typeof roles)[keyof typeof roles];
-}) {
+function Overview() {
+  const reduce = useReducedMotion();
+  const names = ["Builder", "Architect", "Homeowner"];
+
+  return (
+    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
+      <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white sm:text-5xl">
+        The job, as a list of items.
+      </h1>
+      <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
+        One item list across Builder, Architect, and Homeowner. A Room is
+        inside. A Space is outside.
+      </p>
+      <ul className="mt-10 grid max-w-xl grid-cols-3 gap-6">
+        {names.map((name, index) => (
+          <li key={name}>
+            <motion.span
+              aria-hidden="true"
+              className="block h-px origin-left bg-white/20"
+              initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
+              animate={{ scaleX: 1 }}
+              transition={{
+                duration: reduce ? 0 : 0.85,
+                delay: reduce ? 0 : index * 0.08,
+                ease,
+              }}
+            />
+            <p className="pt-3 text-sm font-light text-white">{name}</p>
+          </li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
+  const reduce = useReducedMotion();
+  const [roleId, setRoleId] = useState<RoleId>(initialRole);
+  const role = roles[roleId];
+
   return (
     <section className="grid h-full min-h-[calc(100dvh-3rem)] md:min-h-0 md:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
-      <div className="flex flex-col justify-center px-6 py-10 sm:px-10 md:py-0">
-        <h1 className="text-3xl font-light tracking-tight text-white sm:text-4xl">
-          {role.name}
-        </h1>
-        <p className="mt-4 max-w-[16rem] text-base font-light leading-snug text-neutral-300 sm:text-lg">
+      <div className="flex flex-col justify-center px-6 py-8 sm:px-10 md:py-0">
+        <div role="tablist" aria-label="Roles" className="flex flex-col items-start">
+          {roleIds.map((id) => {
+            const on = roleId === id;
+            return (
+              <button
+                key={id}
+                type="button"
+                role="tab"
+                aria-selected={on}
+                onClick={() => setRoleId(id)}
+                className={`border-b py-2 text-left text-2xl font-light tracking-tight focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:text-3xl ${
+                  on
+                    ? "border-signal text-signal"
+                    : "border-transparent text-neutral-500 hover:text-white"
+                }`}
+              >
+                {roles[id].name}
+              </button>
+            );
+          })}
+        </div>
+        <p className="mt-6 max-w-[16rem] text-base font-light leading-snug text-neutral-300 sm:text-lg">
           {role.line}
         </p>
       </div>
-      <div className="relative min-h-[52vh] border-t border-white/15 bg-black md:min-h-0 md:border-t-0 md:border-l">
-        <Image
-          src={role.src}
-          alt={role.alt}
-          fill
-          priority
-          className="object-contain object-center p-3 sm:p-6"
-          sizes="(min-width: 768px) 72vw, 100vw"
-        />
+      <div className="relative min-h-[46vh] border-t border-white/15 bg-black md:min-h-0 md:border-t-0 md:border-l">
+        <motion.div
+          key={role.src}
+          className="absolute inset-0"
+          initial={reduce ? false : { opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: reduce ? 0 : 0.45, ease }}
+        >
+          <Image
+            src={role.src}
+            alt={role.alt}
+            fill
+            priority
+            className="object-contain object-center p-3 sm:p-6"
+            sizes="(min-width: 768px) 72vw, 100vw"
+          />
+        </motion.div>
       </div>
     </section>
   );
@@ -200,7 +263,7 @@ function Network() {
         One item network.
       </h1>
       <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
-        Free trade apps and vendors connect into the same items.
+        Free trade apps and vendors plug into one item network.
       </p>
       <ul className="mt-10 grid max-w-xl grid-cols-3 gap-6">
         {points.map((point, index) => (
