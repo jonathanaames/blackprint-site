@@ -124,9 +124,6 @@ function Cover() {
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
       <div className="hero-mark shrink-0 px-3 pt-3 sm:px-5 sm:pt-4">
         <Wordmark />
-        <p className="mt-3 text-lg font-light leading-snug text-white sm:mt-4 sm:text-2xl">
-          The job, as a list of items.
-        </p>
       </div>
       <div className="relative mt-4 min-h-0 flex-1 sm:mt-2">
         <div className="hero-drift relative h-[62vh] min-h-[320px] sm:absolute sm:inset-0 sm:h-auto sm:min-h-0">
