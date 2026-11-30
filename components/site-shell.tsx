@@ -29,19 +29,19 @@ const roles = {
     name: "Builder",
     line: "Sees install order by status.",
     src: "/plan-builder.png",
-    alt: "4631 Paradise in the builder view.",
+    alt: "4 in the builder view.",
   },
   architect: {
     name: "Architect",
     line: "Writes spec keynotes.",
     src: "/plan-architect.png",
-    alt: "4631 Paradise in the architect view.",
+    alt: "4 in the architect view.",
   },
   homeowner: {
     name: "Homeowner",
     line: "Selects and purchases.",
     src: "/plan-homeowner.png",
-    alt: "4631 Paradise in the homeowner view, with Kitchen selected.",
+    alt: "4 in the homeowner view, with Kitchen selected.",
   },
 } as const;
 
@@ -129,30 +129,36 @@ function Cover() {
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
       <div className="hero-mark shrink-0 px-3 pt-3 sm:px-5 sm:pt-4">
         <Wordmark />
+        <div className="mt-3 max-w-sm sm:mt-4">
+          <p className="text-lg font-light leading-snug text-white sm:text-2xl">
+            The job, as a list of items.
+          </p>
+          <div className="mt-4 flex flex-col items-start gap-3 text-sm sm:mt-5 sm:text-base">
+            <EarlyAccessLink tone="signal" />
+            <Link href="/vendors" className={textLink}>
+              For vendors
+            </Link>
+            <Link href="/agents" className={textLink}>
+              Agents
+            </Link>
+          </div>
+        </div>
       </div>
-      <div className="relative mt-2 flex min-h-0 flex-1 flex-col sm:mt-0 sm:block">
-        <div className="hero-drift relative order-2 mt-10 h-[68vh] min-h-[420px] sm:absolute sm:inset-0 sm:order-none sm:mt-0 sm:h-auto sm:min-h-0">
+      <div className="relative mt-4 min-h-0 flex-1 sm:mt-2">
+        <div className="hero-drift relative h-[62vh] min-h-[320px] sm:absolute sm:inset-0 sm:h-auto sm:min-h-0">
           <Portrait
             src="/hero-builder.png"
             alt="A builder, lit from one side."
             priority
             className="object-[62%_40%] sm:object-[80%_center]"
           />
-        </div>
-        <div className="relative z-10 order-1 px-5 pt-8 sm:absolute sm:inset-0 sm:flex sm:items-center sm:px-10 sm:pt-0 lg:px-16">
-          <div className="max-w-sm">
-            <p className="text-lg font-light leading-snug text-white sm:text-2xl">
-              The job, as a list of items.
+          <div className="absolute right-5 bottom-5 z-10 max-w-[16rem] text-right sm:right-10 sm:bottom-8">
+            <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300">
+              Builder
             </p>
-            <div className="mt-8 flex flex-col items-start gap-4 text-base sm:text-lg">
-              <EarlyAccessLink tone="signal" />
-              <Link href="/vendors" className={textLink}>
-                For vendors
-              </Link>
-              <Link href="/agents" className={textLink}>
-                Agents
-              </Link>
-            </div>
+            <p className="mt-2 text-base font-light leading-snug text-white sm:text-lg">
+              We track items, not tasks.
+            </p>
           </div>
         </div>
       </div>
@@ -162,23 +168,28 @@ function Cover() {
 
 function Overview() {
   const reduce = useReducedMotion();
-  const names = ["Builder", "Architect", "Homeowner"];
+  const names = [
+    { label: "Builders", highlight: false },
+    { label: "Architects", highlight: false },
+    { label: "Homeowners", highlight: false },
+    { label: "Vendors", highlight: true },
+  ];
 
   return (
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
       <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white sm:text-5xl">
         The job, as a list of items.
       </h1>
-      <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
-        One item list across Builder, Architect, and Homeowner. A Room is
-        inside. A Space is outside.
+      <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
+        One item list across Builders, Architects, Homeowners, and Vendors. A
+        Room is inside. A Space is outside.
       </p>
-      <ul className="mt-10 grid max-w-xl grid-cols-3 gap-6">
-        {names.map((name, index) => (
-          <li key={name}>
+      <ul className="mt-10 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+        {names.map((item, index) => (
+          <li key={item.label}>
             <motion.span
               aria-hidden="true"
-              className="block h-px origin-left bg-white/20"
+              className={`block h-px origin-left ${item.highlight ? "bg-signal" : "bg-white/20"}`}
               initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
               animate={{ scaleX: 1 }}
               transition={{
@@ -187,7 +198,11 @@ function Overview() {
                 ease,
               }}
             />
-            <p className="pt-3 text-sm font-light text-white">{name}</p>
+            <p
+              className={`pt-3 text-sm font-light ${item.highlight ? "text-signal" : "text-white"}`}
+            >
+              {item.label}
+            </p>
           </li>
         ))}
       </ul>
