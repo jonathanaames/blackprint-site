@@ -2,7 +2,6 @@
 
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
-import Link from "next/link";
 import { useEffect, useState } from "react";
 import { EarlyAccessLink } from "@/components/early-access";
 import { Portrait } from "@/components/portrait";
@@ -21,27 +20,24 @@ const tabs: { id: SiteTab; label: string }[] = [
 
 const ease = [0.22, 1, 0.36, 1] as const;
 
-const textLink =
-  "inline-block text-white underline decoration-white/40 underline-offset-[7px] hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white";
-
 const roles = {
   builder: {
     name: "Builder",
     line: "Sees install order by status.",
     src: "/plan-builder.png",
-    alt: "4 in the builder view.",
+    alt: "Job 4 in the builder view.",
   },
   architect: {
     name: "Architect",
     line: "Writes spec keynotes.",
     src: "/plan-architect.png",
-    alt: "4 in the architect view.",
+    alt: "Job 4 in the architect view.",
   },
   homeowner: {
     name: "Homeowner",
     line: "Selects and purchases.",
     src: "/plan-homeowner.png",
-    alt: "4 in the homeowner view, with Kitchen selected.",
+    alt: "Job 4 in the homeowner view, with Kitchen selected.",
   },
 } as const;
 
@@ -129,19 +125,14 @@ function Cover() {
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
       <div className="hero-mark shrink-0 px-3 pt-3 sm:px-5 sm:pt-4">
         <Wordmark />
-        <div className="mt-3 max-w-sm sm:mt-4">
-          <p className="text-lg font-light leading-snug text-white sm:text-2xl">
+        <div className="mt-3 flex items-baseline justify-between gap-6 sm:mt-4">
+          <p className="min-w-0 text-lg font-light leading-snug text-white sm:text-2xl">
             The job, as a list of items.
           </p>
-          <div className="mt-4 flex flex-col items-start gap-3 text-sm sm:mt-5 sm:text-base">
-            <EarlyAccessLink tone="signal" />
-            <Link href="/vendors" className={textLink}>
-              For vendors
-            </Link>
-            <Link href="/agents" className={textLink}>
-              Agents
-            </Link>
-          </div>
+          <EarlyAccessLink
+            tone="signal"
+            className="shrink-0 text-lg font-light leading-snug sm:text-2xl"
+          />
         </div>
       </div>
       <div className="relative mt-4 min-h-0 flex-1 sm:mt-2">
@@ -181,8 +172,7 @@ function Overview() {
         The job, as a list of items.
       </h1>
       <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
-        One item list across Builders, Architects, Homeowners, and Vendors. A
-        Room is inside. A Space is outside.
+        One item list across Builders, Architects, Homeowners, and Vendors.
       </p>
       <ul className="mt-10 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
         {names.map((item, index) => (
