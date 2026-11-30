@@ -36,3 +36,81 @@ body {
   white-space: nowrap;
 }
 
+@keyframes hero-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes hero-drift {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 22px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.hero-mark {
+  animation: hero-fade 1.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-drift {
+  animation: hero-drift 2.3s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.page-in {
+  animation: hero-drift 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (min-width: 768px) {
+  .role-panel {
+    width: min(76vw, 880px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-mark,
+  .hero-drift,
+  .page-in {
+    animation: none;
+  }
+
+  .role-pin {
+    height: auto !important;
+  }
+
+  .role-sticky {
+    position: static;
+    height: auto;
+    overflow: visible;
+  }
+
+  .role-swipe {
+    display: none !important;
+  }
+
+  .role-track {
+    display: flex !important;
+    height: auto !important;
+    transform: none !important;
+    flex-direction: column;
+    overflow: visible !important;
+  }
+
+  .role-panel,
+  .role-swipe > div {
+    width: 100% !important;
+    height: auto !important;
+  }
+
+  .role-progress {
+    display: none;
+  }
+}
+
