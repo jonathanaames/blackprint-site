@@ -136,12 +136,12 @@ function Cover() {
             priority
             className="object-[62%_40%] sm:object-[80%_center]"
           />
-          <div className="absolute right-5 bottom-5 z-10 max-w-[16rem] text-right sm:right-10 sm:bottom-8">
-            <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300">
-              Builder
-            </p>
-            <p className="mt-2 text-base font-light leading-snug text-white sm:text-lg">
+          <div className="absolute inset-x-0 bottom-5 z-10 flex items-baseline justify-between gap-6 px-3 sm:bottom-8 sm:px-5">
+            <p className="max-w-xl text-2xl font-light leading-snug text-white sm:text-4xl">
               We track items, not tasks.
+            </p>
+            <p className="shrink-0 pr-2 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300 sm:pr-5">
+              Builder
             </p>
           </div>
         </div>
