@@ -3,7 +3,6 @@
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { EarlyAccessLink } from "@/components/early-access";
 import { Portrait } from "@/components/portrait";
 import { Wordmark } from "@/components/wordmark";
 import { EARLY_ACCESS_HREF } from "@/lib/site";
@@ -95,7 +94,7 @@ export function SiteShell({
         <div className="flex shrink-0 items-center pr-4 sm:pr-6">
           <a
             href={EARLY_ACCESS_HREF}
-            className="text-sm font-light text-neutral-500 underline decoration-white/20 underline-offset-[7px] hover:text-white hover:decoration-white/50 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="text-sm font-light text-signal underline decoration-signal/40 underline-offset-[7px] hover:decoration-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
           >
             Request Access
           </a>
@@ -125,15 +124,9 @@ function Cover() {
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
       <div className="hero-mark shrink-0 px-3 pt-3 sm:px-5 sm:pt-4">
         <Wordmark />
-        <div className="mt-3 flex items-baseline justify-between gap-6 sm:mt-4">
-          <p className="min-w-0 text-lg font-light leading-snug text-white sm:text-2xl">
-            The job, as a list of items.
-          </p>
-          <EarlyAccessLink
-            tone="signal"
-            className="shrink-0 text-lg font-light leading-snug sm:text-2xl"
-          />
-        </div>
+        <p className="mt-3 text-lg font-light leading-snug text-white sm:mt-4 sm:text-2xl">
+          The job, as a list of items.
+        </p>
       </div>
       <div className="relative mt-4 min-h-0 flex-1 sm:mt-2">
         <div className="hero-drift relative h-[62vh] min-h-[320px] sm:absolute sm:inset-0 sm:h-auto sm:min-h-0">
@@ -165,6 +158,12 @@ function Overview() {
     { label: "Homeowners", highlight: false },
     { label: "Vendors", highlight: true },
   ];
+  const figures = [
+    { value: "400 to 500", line: "tracked items" },
+    { value: "5% to 8%", line: "estimated save" },
+    { value: "$150K to $240K", line: "saved" },
+    { value: "4 to 8 weeks", line: "of schedule" },
+  ];
 
   return (
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
@@ -174,7 +173,7 @@ function Overview() {
       <p className="mt-5 max-w-2xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
         One item list across Builders, Architects, Homeowners, and Vendors.
       </p>
-      <ul className="mt-10 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
+      <ul className="mt-8 grid max-w-3xl grid-cols-2 gap-x-8 gap-y-6 sm:grid-cols-4">
         {names.map((item, index) => (
           <li key={item.label}>
             <motion.span
@@ -196,6 +195,37 @@ function Overview() {
           </li>
         ))}
       </ul>
+      <div className="mt-8 max-w-3xl">
+        <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-500">
+          Item Intelligence
+        </p>
+        <p className="mt-3 max-w-2xl text-sm font-light leading-relaxed text-neutral-300 sm:text-base">
+          Connecting all four roles around every item catches spec conflicts,
+          lead-time slips, and duplicate or late orders before rough-in.
+        </p>
+        <p className="mt-5 text-[0.68rem] font-medium uppercase tracking-[0.28em] text-neutral-500">
+          Illustrative $3M build example
+        </p>
+        <ul className="mt-4 grid grid-cols-2 gap-x-8 gap-y-5 sm:grid-cols-4">
+          {figures.map((figure, index) => (
+            <li key={figure.value}>
+              <motion.span
+                aria-hidden="true"
+                className="block h-px origin-left bg-white/20"
+                initial={reduce ? { scaleX: 1 } : { scaleX: 0 }}
+                animate={{ scaleX: 1 }}
+                transition={{
+                  duration: reduce ? 0 : 0.85,
+                  delay: reduce ? 0 : 0.2 + index * 0.08,
+                  ease,
+                }}
+              />
+              <p className="pt-3 text-sm font-light text-white">{figure.value}</p>
+              <p className="mt-1 text-xs font-light text-neutral-500">{figure.line}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </section>
   );
 }
