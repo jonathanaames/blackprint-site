@@ -7,5 +7,5 @@ export const metadata: Metadata = {
 };
 
 export default function ArchitectsPage() {
-  return <SiteShell initial="roles" />;
+  return <SiteShell initial="architect" />;
 }
