@@ -11,4 +11,4 @@ Deploy on Vercel with the default Next.js settings. No environment variables.
 
 Previews build from this repository on each push.
 
-Early access is a mailto to jcolley@humanspectrum.net. There is no form.
+Early access is a mailto to hello@blackprint.live. There is no form.

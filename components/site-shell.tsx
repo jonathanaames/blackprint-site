@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { Portrait } from "@/components/portrait";
 import { Wordmark } from "@/components/wordmark";
-import { EARLY_ACCESS_HREF } from "@/lib/site";
+import { CONTACT_EMAIL, EARLY_ACCESS_HREF } from "@/lib/site";
 
 export type SiteTab = "cover" | "overview" | "product" | "network";
 export type RoleId = "builder" | "architect" | "homeowner";
@@ -91,10 +91,16 @@ export function SiteShell({
             );
           })}
         </nav>
-        <div className="flex shrink-0 items-center pr-4 sm:pr-6">
+        <div className="flex shrink-0 flex-col items-end justify-center gap-1 pr-4 sm:flex-row sm:items-center sm:gap-5 sm:pr-6">
           <a
             href={EARLY_ACCESS_HREF}
-            className="text-sm font-light text-signal underline decoration-signal/40 underline-offset-[7px] hover:decoration-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
+            className="order-2 text-[0.68rem] font-light leading-none text-neutral-400 underline decoration-white/30 underline-offset-2 hover:text-white hover:decoration-white focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:order-1 sm:text-sm sm:leading-normal sm:underline-offset-[7px]"
+          >
+            {CONTACT_EMAIL}
+          </a>
+          <a
+            href={EARLY_ACCESS_HREF}
+            className="order-1 text-sm font-light leading-none text-signal underline decoration-signal/40 underline-offset-2 hover:decoration-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:order-2 sm:leading-normal sm:underline-offset-[7px]"
           >
             Request Access
           </a>
