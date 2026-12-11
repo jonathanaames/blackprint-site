@@ -135,12 +135,12 @@ function Cover() {
             warm
             className="object-[62%_40%] sm:object-[80%_center]"
           />
-          <div className="absolute inset-x-0 bottom-5 z-10 grid grid-cols-[1fr_auto_1fr] items-baseline sm:bottom-8">
-            <span aria-hidden="true" />
-            <p className="text-center text-xl font-light leading-snug text-white sm:text-3xl">
-              GOOD.<span className="ml-[1.1em]">health</span>
+          <div className="absolute inset-x-0 bottom-5 z-10 flex items-baseline justify-between pl-3 pr-5 sm:bottom-8 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-0">
+            <span aria-hidden="true" className="hidden sm:block" />
+            <p className="text-xl font-light leading-snug text-white sm:text-center sm:text-3xl">
+              GOOD.<span className="health-shadow ml-[1.1em]">health</span>
             </p>
-            <p className="justify-self-end pr-5 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300 sm:pr-10">
+            <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300 sm:justify-self-end sm:pr-10">
               Builder
             </p>
           </div>
