@@ -138,7 +138,7 @@ function Cover() {
           <div className="absolute inset-x-0 bottom-5 z-10 grid grid-cols-[1fr_auto_1fr] items-baseline sm:bottom-8">
             <span aria-hidden="true" />
             <p className="text-center text-xl font-light leading-snug text-white sm:text-3xl">
-              GOOD.<span className="ml-[1.1em]">health</span>
+              GOOD.<span className="health-shadow ml-[1.1em]">health</span>
             </p>
             <p className="justify-self-end pr-5 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300 sm:pr-10">
               Builder
