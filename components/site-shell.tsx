@@ -3,7 +3,7 @@
 import { motion, useReducedMotion } from "motion/react";
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { Portrait } from "@/components/portrait";
+import { CoverWarmth, Portrait } from "@/components/portrait";
 import { Wordmark } from "@/components/wordmark";
 import { EARLY_ACCESS_HREF } from "@/lib/site";
 
@@ -127,16 +127,18 @@ function Cover() {
       </div>
       <div className="relative mt-4 min-h-0 flex-1 sm:mt-2">
         <div className="hero-drift relative h-[62vh] min-h-[320px] sm:absolute sm:inset-0 sm:h-auto sm:min-h-0">
+          <CoverWarmth />
           <Portrait
             src="/hero-builder.png"
             alt="A builder, lit from one side."
             priority
+            warm
             className="object-[62%_40%] sm:object-[80%_center]"
           />
           <div className="absolute inset-x-0 bottom-5 z-10 grid grid-cols-[1fr_auto_1fr] items-baseline sm:bottom-8">
             <span aria-hidden="true" />
             <p className="text-center text-xl font-light leading-snug text-white sm:text-3xl">
-              We track items, not tasks.
+              GOOD.<span className="ml-[1.1em]">health</span>
             </p>
             <p className="justify-self-end pr-5 text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300 sm:pr-10">
               Builder
