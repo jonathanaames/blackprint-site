@@ -13,7 +13,7 @@ export function SiteFooter() {
             BLACKPRINT
           </p>
           <p className="mt-4 text-sm font-light text-neutral-400">
-            The job, as a list of items.
+            The job, as a list of GOOD.
           </p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-3 text-sm sm:items-end">

@@ -45,7 +45,7 @@ const panels = [
   {
     kicker: "Phase",
     title: "Finish",
-    line: "The last items, in order.",
+    line: "The last GOOD, in order.",
   },
 ] as const;
 

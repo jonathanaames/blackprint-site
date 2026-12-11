@@ -166,16 +166,16 @@ function Overview() {
     {
       label: "Homeowners",
       highlight: false,
-      line: "Real-time visibility into approvals, purchases, and delivery dates on every item.",
+      line: "Real-time visibility into approvals, purchases, and delivery dates on every GOOD.",
     },
     {
       label: "Vendors",
       highlight: true,
-      line: "Clean, verified orders with exact job context and fewer returns or backorder surprises.",
+      line: "Clean, verified orders with exact job context, an accurate ship date, and fewer returns or backorder surprises. Everything runs off the GOOD order.",
     },
   ];
   const figures = [
-    { value: "400 to 500", line: "tracked items" },
+    { value: "400 to 500", line: "tracked GOOD" },
     { value: "5% to 8%", line: "estimated save" },
     { value: "$150K to $240K", line: "saved" },
     { value: "4 to 8 weeks", line: "of schedule" },
@@ -184,14 +184,14 @@ function Overview() {
   return (
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
       <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white md:text-4xl">
-        The job, as a list of items.
+        The job, as a list of GOOD.
       </h1>
       <p className="mt-3 max-w-2xl text-sm font-light leading-snug text-neutral-300 md:text-base">
-        One item list across Builders, Architects, Homeowners, and Vendors.
+        One GOOD list across Builders, Architects, Homeowners, and Vendors.
       </p>
       <div className="mt-6 max-w-6xl">
         <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-500">
-          Item Intelligence
+          GOOD Intelligence
         </p>
         <ul className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
           {rolesHelp.map((item, index) => (
@@ -219,7 +219,7 @@ function Overview() {
           ))}
         </ul>
         <p className="mt-5 max-w-3xl text-sm font-light leading-snug text-neutral-300">
-          Every verified item feeds the next trade, next room, and next job.
+          Every verified GOOD feeds the next trade, next room, and next job.
           Schedules tighten, rework drops, and the entire network gets smarter
           with every build.
         </p>
@@ -315,10 +315,10 @@ function Network() {
         Network
       </p>
       <h1 className="mt-4 max-w-3xl text-3xl font-light tracking-tight text-white sm:text-5xl">
-        One item network.
+        One GOOD network.
       </h1>
       <p className="mt-5 max-w-xl text-base font-light leading-relaxed text-neutral-300 sm:text-lg">
-        Free trade apps and vendors plug into one item network.
+        Free trade apps and vendors plug into one GOOD network.
       </p>
       <ul className="mt-10 grid max-w-xl grid-cols-3 gap-6">
         {points.map((point, index) => (
