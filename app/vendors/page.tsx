@@ -4,7 +4,7 @@ import { SiteShell } from "@/components/site-shell";
 export const metadata: Metadata = {
   title: "Vendors",
   description:
-    "Online vendors connect to the Blackprint network for construction items.",
+    "Online vendors connect to the Blackprint network for construction GOOD.",
 };
 
 export default function VendorsPage() {

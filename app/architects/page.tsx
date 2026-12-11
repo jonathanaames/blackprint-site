@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Architects",
-  description: "Specs live on items in each room and space.",
+  description: "Specs live on GOOD in each room and space.",
 };
 
 export default function ArchitectsPage() {

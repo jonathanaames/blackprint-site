@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Builders",
-  description: "Builders work from one list of items in install order.",
+  description: "Builders work from one list of GOOD in install order.",
 };
 
 export default function BuildersPage() {

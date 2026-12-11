@@ -3,7 +3,7 @@ import { SiteShell } from "@/components/site-shell";
 
 export const metadata: Metadata = {
   title: "Agents",
-  description: "One list. People and agents work from the same items.",
+  description: "One list. People and agents work from the same GOOD.",
 };
 
 export default function AgentsPage() {

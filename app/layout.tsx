@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     default: "Blackprint",
     template: "%s · Blackprint",
   },
-  description: "The job, as a list of items.",
+  description: "The job, as a list of GOOD.",
 };
 
 export const viewport: Viewport = {
