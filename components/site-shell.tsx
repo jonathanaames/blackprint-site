@@ -138,7 +138,7 @@ function Cover() {
           <div className="absolute inset-x-0 bottom-5 z-10 flex items-baseline justify-between pl-3 pr-5 sm:bottom-8 sm:grid sm:grid-cols-[1fr_auto_1fr] sm:px-0">
             <span aria-hidden="true" className="hidden sm:block" />
             <p className="text-xl font-light leading-snug text-white sm:text-center sm:text-3xl">
-              GOOD.<span className="health-shadow ml-[1.1em]">health</span>
+              GOOD.<span className="ml-[1.1em]">health</span>
             </p>
             <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-300 sm:justify-self-end sm:pr-10">
               Builder
@@ -175,7 +175,7 @@ function Overview() {
     },
   ];
   const figures = [
-    { value: "400 to 500", line: "tracked GOOD" },
+    { value: "400 to 500", line: "tracked GOODS" },
     { value: "5% to 8%", line: "estimated save" },
     { value: "$150K to $240K", line: "saved" },
     { value: "4 to 8 weeks", line: "of schedule" },
@@ -184,7 +184,7 @@ function Overview() {
   return (
     <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
       <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white md:text-4xl">
-        The job, as a list of GOOD.
+        The job, as a list of GOODS.
       </h1>
       <p className="mt-3 max-w-2xl text-sm font-light leading-snug text-neutral-300 md:text-base">
         One GOOD list across Builders, Architects, Homeowners, and Vendors.

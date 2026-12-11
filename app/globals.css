@@ -64,13 +64,6 @@ body {
   animation: hero-drift 2.3s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
-/* Lit cheek on the cover portrait (#c29f9b). A slight shadow on health only. */
-.health-shadow {
-  text-shadow:
-    0 0.06em 0.14em rgb(194 159 155 / 0.95),
-    0 0.06em 0.14em rgb(194 159 155 / 0.95);
-}
-
 .page-in {
   animation: hero-drift 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
