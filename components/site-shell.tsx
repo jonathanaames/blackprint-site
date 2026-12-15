@@ -8,7 +8,7 @@ import { Wordmark } from "@/components/wordmark";
 import { EARLY_ACCESS_HREF } from "@/lib/site";
 
 export type SiteTab = "cover" | "overview" | "product" | "network";
-export type RoleId = "builder" | "architect" | "homeowner";
+export type RoleId = "builder" | "trades" | "homeowner";
 
 const tabs: { id: SiteTab; label: string }[] = [
   { id: "cover", label: "Blackprint" },
@@ -26,17 +26,17 @@ const roles = {
     src: "/plan-builder.png",
     alt: "Job 4 in the builder view.",
   },
-  architect: {
-    name: "Architect",
-    line: "Writes spec keynotes.",
-    src: "/plan-architect.png",
-    alt: "Job 4 in the architect view.",
+  trades: {
+    name: "Trades",
+    line: "GOODS on site, delivered. Tap Installed with a photo.",
+    src: "/plan-trades.png",
+    alt: "Sample Residence in the trades view.",
   },
   homeowner: {
     name: "Homeowner",
     line: "Selects and purchases.",
     src: "/plan-homeowner.png",
-    alt: "Job 4 in the homeowner view, with Kitchen selected.",
+    alt: "Sample Residence in the homeowner view.",
   },
 } as const;
 
@@ -166,7 +166,7 @@ function Overview() {
     {
       label: "Homeowners",
       highlight: false,
-      line: "Real-time visibility into approvals, purchases, and delivery dates on every GOOD.",
+      line: "Select finishes, fixtures and appliances from one list, with price and lead time on every GOOD before you approve.",
     },
     {
       label: "Vendors",
