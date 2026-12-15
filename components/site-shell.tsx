@@ -5,10 +5,10 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { CoverWarmth, Portrait } from "@/components/portrait";
 import { Wordmark } from "@/components/wordmark";
-import { EARLY_ACCESS_HREF } from "@/lib/site";
+import { EarlyAccessLink } from "@/components/early-access";
 
 export type SiteTab = "cover" | "overview" | "product" | "network";
-export type RoleId = "builder" | "architect" | "homeowner";
+export type RoleId = "builder" | "trades" | "homeowner";
 
 const tabs: { id: SiteTab; label: string }[] = [
   { id: "cover", label: "Blackprint" },
@@ -26,17 +26,17 @@ const roles = {
     src: "/plan-builder.png",
     alt: "Job 4 in the builder view.",
   },
-  architect: {
-    name: "Architect",
-    line: "Writes spec keynotes.",
-    src: "/plan-architect.png",
-    alt: "Job 4 in the architect view.",
+  trades: {
+    name: "Trades",
+    line: "GOODS on site, delivered. Tap Installed with a photo.",
+    src: "/plan-trades.png",
+    alt: "Sample Residence in the trades view.",
   },
   homeowner: {
     name: "Homeowner",
     line: "Selects and purchases.",
     src: "/plan-homeowner.png",
-    alt: "Job 4 in the homeowner view, with Kitchen selected.",
+    alt: "Sample Residence in the homeowner view.",
   },
 } as const;
 
@@ -67,7 +67,7 @@ export function SiteShell({
 
   return (
     <div className="flex min-h-dvh flex-col bg-black md:h-dvh md:overflow-hidden">
-      <header className="sticky top-0 z-30 flex h-12 shrink-0 items-stretch border-b border-white/15 bg-black">
+      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center bg-black sm:h-16">
         <nav
           aria-label="Sections"
           className="flex min-w-0 flex-1 items-stretch overflow-x-auto px-2 sm:px-4"
@@ -80,7 +80,7 @@ export function SiteShell({
                 type="button"
                 aria-current={on ? "page" : undefined}
                 onClick={() => setTab(item.id)}
-                className={`shrink-0 border-b px-3 text-sm font-light tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                className={`shrink-0 border-b px-2 text-sm font-light tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-3 ${
                   on
                     ? "border-signal text-signal"
                     : "border-transparent text-neutral-500 hover:text-white"
@@ -91,13 +91,8 @@ export function SiteShell({
             );
           })}
         </nav>
-        <div className="flex shrink-0 items-center pr-4 sm:pr-6">
-          <a
-            href={EARLY_ACCESS_HREF}
-            className="text-sm font-light text-signal underline decoration-signal/40 underline-offset-[7px] hover:decoration-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            Request Access
-          </a>
+        <div className="relative z-10 flex shrink-0 items-center bg-black pl-3 pr-3 sm:pr-6">
+          <EarlyAccessLink />
         </div>
       </header>
 
@@ -121,7 +116,7 @@ export function SiteShell({
 
 function Cover() {
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
+    <section className="flex h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
       <div className="hero-mark shrink-0 px-3 pt-3 sm:px-5 sm:pt-4">
         <Wordmark />
       </div>
@@ -166,7 +161,7 @@ function Overview() {
     {
       label: "Homeowners",
       highlight: false,
-      line: "Real-time visibility into approvals, purchases, and delivery dates on every GOOD.",
+      line: "If you can see it, it's a GOOD. Pick every one from one list, with price and lead time before you approve.",
     },
     {
       label: "Vendors",
@@ -182,7 +177,7 @@ function Overview() {
   ];
 
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
+    <section className="flex h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
       <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white md:text-4xl">
         The job, as a list of GOODS.
       </h1>
@@ -254,9 +249,10 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
   const reduce = useReducedMotion();
   const [roleId, setRoleId] = useState<RoleId>(initialRole);
   const role = roles[roleId];
+  const phone = roleId === "trades";
 
   return (
-    <section className="grid h-full min-h-[calc(100dvh-3rem)] md:min-h-0 md:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
+    <section className="grid h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] md:min-h-0 md:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
       <div className="flex flex-col justify-center px-6 py-8 sm:px-10 md:py-0">
         <div role="tablist" aria-label="Roles" className="flex flex-col items-start">
           {roleIds.map((id) => {
@@ -283,7 +279,11 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
           {role.line}
         </p>
       </div>
-      <div className="relative min-h-[46vh] border-t border-white/15 bg-black md:min-h-0 md:border-t-0 md:border-l">
+      <div
+        className={`relative border-t border-white/15 bg-black md:min-h-0 md:border-t-0 md:border-l ${
+          phone ? "min-h-[54vh]" : "min-h-[46vh]"
+        }`}
+      >
         <motion.div
           key={role.src}
           className="absolute inset-0"
@@ -291,14 +291,31 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
           animate={{ opacity: 1 }}
           transition={{ duration: reduce ? 0 : 0.45, ease }}
         >
-          <Image
-            src={role.src}
-            alt={role.alt}
-            fill
-            priority
-            className="object-contain object-center p-3 sm:p-6"
-            sizes="(min-width: 768px) 72vw, 100vw"
-          />
+          {phone ? (
+            <div className="absolute inset-0 flex items-center justify-center p-5 sm:p-8 [container-type:size]">
+              <div className="aspect-[390/844] h-[min(100cqh,calc(100cqw*844/390))] max-w-full rounded-[2.25rem] border border-white/15 bg-[#121214] p-2 sm:p-2.5">
+                <div className="relative h-full w-full overflow-hidden rounded-[1.7rem] bg-black">
+                  <Image
+                    src={role.src}
+                    alt={role.alt}
+                    fill
+                    priority
+                    className="object-cover object-top"
+                    sizes="(min-width: 768px) 28rem, 70vw"
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <Image
+              src={role.src}
+              alt={role.alt}
+              fill
+              priority
+              className="object-contain object-center p-3 sm:p-6"
+              sizes="(min-width: 768px) 72vw, 100vw"
+            />
+          )}
         </motion.div>
       </div>
     </section>
@@ -310,7 +327,7 @@ function Network() {
   const points = ["Trade apps", "Vendors", "One list"];
 
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
+    <section className="flex h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
       <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-500">
         Network
       </p>
