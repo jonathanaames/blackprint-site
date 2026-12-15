@@ -166,7 +166,7 @@ function Overview() {
     {
       label: "Homeowners",
       highlight: false,
-      line: "Select finishes, fixtures and appliances from one list, with price and lead time on every GOOD before you approve.",
+      line: "If you can see it, it's a GOOD. Pick every one from one list, with price and lead time before you approve.",
     },
     {
       label: "Vendors",
