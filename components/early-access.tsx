@@ -5,18 +5,13 @@ type EarlyAccessLinkProps = {
   className?: string;
 };
 
-export function EarlyAccessLink({
-  tone = "quiet",
-  className = "",
-}: EarlyAccessLinkProps) {
-  const toneClass = tone === "signal" ? "text-signal" : "text-white";
-
+export function EarlyAccessLink({ className = "" }: EarlyAccessLinkProps) {
   return (
     <a
       href={EARLY_ACCESS_HREF}
-      className={`inline-block underline decoration-current/40 underline-offset-[7px] transition-colors hover:decoration-current focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${toneClass} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full bg-signal px-3 py-1.5 text-[13px] font-medium leading-none text-black transition hover:-translate-y-px hover:bg-[#f2b83a] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-6 sm:py-3 sm:text-sm ${className}`}
     >
-      Request early access
+      Request access
     </a>
   );
 }

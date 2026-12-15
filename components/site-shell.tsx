@@ -5,7 +5,7 @@ import Image from "next/image";
 import { useEffect, useState } from "react";
 import { CoverWarmth, Portrait } from "@/components/portrait";
 import { Wordmark } from "@/components/wordmark";
-import { EARLY_ACCESS_HREF } from "@/lib/site";
+import { EarlyAccessLink } from "@/components/early-access";
 
 export type SiteTab = "cover" | "overview" | "product" | "network";
 export type RoleId = "builder" | "trades" | "homeowner";
@@ -67,7 +67,7 @@ export function SiteShell({
 
   return (
     <div className="flex min-h-dvh flex-col bg-black md:h-dvh md:overflow-hidden">
-      <header className="sticky top-0 z-30 flex h-12 shrink-0 items-stretch border-b border-white/15 bg-black">
+      <header className="sticky top-0 z-30 flex h-14 shrink-0 items-center bg-black sm:h-16">
         <nav
           aria-label="Sections"
           className="flex min-w-0 flex-1 items-stretch overflow-x-auto px-2 sm:px-4"
@@ -80,7 +80,7 @@ export function SiteShell({
                 type="button"
                 aria-current={on ? "page" : undefined}
                 onClick={() => setTab(item.id)}
-                className={`shrink-0 border-b px-3 text-sm font-light tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white ${
+                className={`shrink-0 border-b px-2 text-sm font-light tracking-wide focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white sm:px-3 ${
                   on
                     ? "border-signal text-signal"
                     : "border-transparent text-neutral-500 hover:text-white"
@@ -91,13 +91,8 @@ export function SiteShell({
             );
           })}
         </nav>
-        <div className="flex shrink-0 items-center pr-4 sm:pr-6">
-          <a
-            href={EARLY_ACCESS_HREF}
-            className="text-sm font-light text-signal underline decoration-signal/40 underline-offset-[7px] hover:decoration-signal focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
-          >
-            Request Access
-          </a>
+        <div className="relative z-10 flex shrink-0 items-center bg-black pl-3 pr-3 sm:pr-6">
+          <EarlyAccessLink />
         </div>
       </header>
 
@@ -121,7 +116,7 @@ export function SiteShell({
 
 function Cover() {
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
+    <section className="flex h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col bg-black md:max-h-full md:min-h-0 md:overflow-hidden">
       <div className="hero-mark shrink-0 px-3 pt-3 sm:px-5 sm:pt-4">
         <Wordmark />
       </div>
@@ -182,7 +177,7 @@ function Overview() {
   ];
 
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
+    <section className="flex h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col justify-center px-6 py-8 sm:px-10 md:min-h-0 md:px-12 md:py-0">
       <h1 className="max-w-3xl text-3xl font-light tracking-tight text-white md:text-4xl">
         The job, as a list of GOODS.
       </h1>
@@ -257,7 +252,7 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
   const phone = roleId === "trades";
 
   return (
-    <section className="grid h-full min-h-[calc(100dvh-3rem)] md:min-h-0 md:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
+    <section className="grid h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] md:min-h-0 md:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
       <div className="flex flex-col justify-center px-6 py-8 sm:px-10 md:py-0">
         <div role="tablist" aria-label="Roles" className="flex flex-col items-start">
           {roleIds.map((id) => {
@@ -332,7 +327,7 @@ function Network() {
   const points = ["Trade apps", "Vendors", "One list"];
 
   return (
-    <section className="flex h-full min-h-[calc(100dvh-3rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
+    <section className="flex h-full min-h-[calc(100dvh-3.5rem)] sm:min-h-[calc(100dvh-4rem)] flex-col justify-center px-6 py-10 sm:px-12 md:min-h-0 md:px-16 md:py-0">
       <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-500">
         Network
       </p>
