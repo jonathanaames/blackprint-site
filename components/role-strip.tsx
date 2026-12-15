@@ -20,8 +20,8 @@ const panels = [
     line: "GOODS on site, delivered. Tap Installed with a photo.",
     src: "/plan-trades.png",
     alt: "Sample Residence in the trades view.",
-    width: 2880,
-    height: 1800,
+    width: 1170,
+    height: 2532,
   },
   {
     kicker: "Homeowner",

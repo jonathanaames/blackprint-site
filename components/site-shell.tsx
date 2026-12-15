@@ -254,6 +254,7 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
   const reduce = useReducedMotion();
   const [roleId, setRoleId] = useState<RoleId>(initialRole);
   const role = roles[roleId];
+  const phone = roleId === "trades";
 
   return (
     <section className="grid h-full min-h-[calc(100dvh-3rem)] md:min-h-0 md:grid-cols-[minmax(16rem,22rem)_minmax(0,1fr)]">
@@ -283,7 +284,11 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
           {role.line}
         </p>
       </div>
-      <div className="relative min-h-[46vh] border-t border-white/15 bg-black md:min-h-0 md:border-t-0 md:border-l">
+      <div
+        className={`relative border-t border-white/15 bg-black md:min-h-0 md:border-t-0 md:border-l ${
+          phone ? "min-h-[54vh]" : "min-h-[46vh]"
+        }`}
+      >
         <motion.div
           key={role.src}
           className="absolute inset-0"
@@ -291,14 +296,31 @@ function Product({ initialRole = "builder" }: { initialRole?: RoleId }) {
           animate={{ opacity: 1 }}
           transition={{ duration: reduce ? 0 : 0.45, ease }}
         >
-          <Image
-            src={role.src}
-            alt={role.alt}
-            fill
-            priority
-            className="object-contain object-center p-3 sm:p-6"
-            sizes="(min-width: 768px) 72vw, 100vw"
-          />
+          {phone ? (
+            <div className="absolute inset-0 flex items-center justify-center p-5 sm:p-8 [container-type:size]">
+              <div className="aspect-[390/844] h-[min(100cqh,calc(100cqw*844/390))] max-w-full rounded-[2.25rem] border border-white/15 bg-[#121214] p-2 sm:p-2.5">
+                <div className="relative h-full w-full overflow-hidden rounded-[1.7rem] bg-black">
+                  <Image
+                    src={role.src}
+                    alt={role.alt}
+                    fill
+                    priority
+                    className="object-cover object-top"
+                    sizes="(min-width: 768px) 28rem, 70vw"
+                  />
+                </div>
+              </div>
+            </div>
+          ) : (
+            <Image
+              src={role.src}
+              alt={role.alt}
+              fill
+              priority
+              className="object-contain object-center p-3 sm:p-6"
+              sizes="(min-width: 768px) 72vw, 100vw"
+            />
+          )}
         </motion.div>
       </div>
     </section>
