@@ -186,7 +186,7 @@ function Overview() {
       </p>
       <div className="mt-6 max-w-6xl">
         <p className="text-[0.68rem] font-medium uppercase tracking-[0.32em] text-neutral-500">
-          GOOD Intelligence
+          GOOD IQ
         </p>
         <ul className="mt-4 grid grid-cols-1 gap-6 sm:grid-cols-2 md:grid-cols-4 md:gap-8">
           {rolesHelp.map((item, index) => (
